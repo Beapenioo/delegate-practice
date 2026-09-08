@@ -65,6 +65,7 @@ Console.WriteLine(multiplyDel2(3, 4));
 
 */
 
+
 Action<int, int> sumDel = (x, y) => Console.WriteLine(x + y);
 Action<int, int> multiplyDel = (x, y) => Console.WriteLine(x * y);
 
@@ -76,3 +77,16 @@ multiplyDel(3, 4);
 
 Console.WriteLine(sumDel2(3, 4));
 Console.WriteLine(multiplyDel2(3, 4));
+
+
+TemperatureSensor temp = new TemperatureSensor();
+temp.OnHighTemperature += (x) => Console.WriteLine("Temp is 50, this is important call.");
+temp.OnHighTemperature += (y) => Console.WriteLine("Temp is 60, this is urgent call.");
+
+temp.CheckTemperature(40);
+Console.WriteLine("------");
+temp.CheckTemperature(50);
+Console.WriteLine("------");
+temp.CheckTemperature(60);
+
+
