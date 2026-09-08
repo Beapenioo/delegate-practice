@@ -30,6 +30,7 @@ mathDel(3, 4);
 delegate void MathOperation(int a, int b);
 */
 
+/*
 void sum(int x, int y)
 {
     Console.WriteLine(x + y);
@@ -58,6 +59,20 @@ int multiply2(int x, int y)
 
 Func<int, int, int> sumDel2 = sum2;
 Func<int, int, int> multiplyDel2 = multiply2;
+
+Console.WriteLine(sumDel2(3, 4));
+Console.WriteLine(multiplyDel2(3, 4));
+
+*/
+
+Action<int, int> sumDel = (x, y) => Console.WriteLine(x + y);
+Action<int, int> multiplyDel = (x, y) => Console.WriteLine(x * y);
+
+Func<int, int, int> sumDel2 = (x, y) => x + y;
+Func<int, int, int> multiplyDel2 = (x, y) => x * y;
+
+sumDel(3, 4);
+multiplyDel(3, 4);
 
 Console.WriteLine(sumDel2(3, 4));
 Console.WriteLine(multiplyDel2(3, 4));
